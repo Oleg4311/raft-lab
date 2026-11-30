@@ -77,7 +77,7 @@ npm install && npx playwright install chromium
 npm run e2e                            # просмотрщик (поднимает локальный сервер сам)
 ```
 
-Если на машине настроен прокси, для e2e добавьте `NO_PROXY=127.0.0.1,localhost`. Лицензия: MIT. Сделано с помощью Claude.
+Если на машине настроен прокси, для e2e добавьте `NO_PROXY=127.0.0.1,localhost`. Лицензия: MIT.
 
 ---
 
@@ -85,6 +85,6 @@ npm run e2e                            # просмотрщик (поднима�
 
 **raft-lab** is a Raft implementation in C# (.NET 9) built as a pure state machine, plus a deterministic cluster simulator with message loss, duplication and delay, network partitions and crash/restart. Every step checks Raft's safety properties (Election Safety, Leader Append-Only, Log Matching, Leader Completeness, State Machine Safety), and the client history is checked for **linearizability** (Wing & Gong search with state memoization, finding the earliest violating moment). Six classic implementation bugs are built in and each one is caught: committing old-term entries by counting (paper's Figure 8), voting without the up-to-date check, a vote that is not persisted, over-eager log truncation, leader-local reads, and a missing client-request dedup.
 
-Verified: 4000 random runs of the correct implementation with no violations (plus a harsh network mode and 1/3/7-node clusters), 72 xUnit tests, 8 manual mutations of the core all caught, bit-for-bit cross-OS reproducibility (own SplitMix64 PRNG; run digests pinned and compared on Windows and Linux CI), and a static viewer replaying simulator traces. Honest limits: no snapshots or membership changes, no Pre-Vote/CheckQuorum, simplified disk model, random search rather than model checking, replayed traces rather than a live simulator in the browser. MIT licensed. Built with Claude.
+Verified: 4000 random runs of the correct implementation with no violations (plus a harsh network mode and 1/3/7-node clusters), 72 xUnit tests, 8 manual mutations of the core all caught, bit-for-bit cross-OS reproducibility (own SplitMix64 PRNG; run digests pinned and compared on Windows and Linux CI), and a static viewer replaying simulator traces. Honest limits: no snapshots or membership changes, no Pre-Vote/CheckQuorum, simplified disk model, random search rather than model checking, replayed traces rather than a live simulator in the browser. MIT licensed.
 
 **Viewer:** https://oleg4311.github.io/raft-lab/
