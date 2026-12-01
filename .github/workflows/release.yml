@@ -2,10 +2,14 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  # Пробный запуск: проверяет сборку, ничего не публикует
+  workflow_dispatch:
 permissions:
   contents: write
   id-token: write
   attestations: write
+env:
+  REL_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'dry-run' }}
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -15,6 +19,7 @@ jobs:
         with:
           dotnet-version: 9.0.x
       - name: Версия в проекте должна совпадать с тегом
+        if: github.ref_type == 'tag'
         run: test "v$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)" = "$GITHUB_REF_NAME"
       - run: dotnet test -c Release
       - name: Сборка автономных исполняемых файлов
@@ -22,7 +27,7 @@ jobs:
           mkdir -p dist
           for rid in win-x64 linux-x64 osx-arm64; do
             dotnet publish src/RaftLab.Cli -c Release -r "$rid" --self-contained -p:PublishSingleFile=true -p:DebugType=none -o "pub/$rid"
-            name="raftlab-${GITHUB_REF_NAME}-$rid"
+            name="raftlab-${REL_TAG}-$rid"
             mkdir -p "pack/$name"
             cp pub/$rid/raftlab* "pack/$name/"
             cp README.md LICENSE "pack/$name/"
@@ -30,12 +35,14 @@ jobs:
           done
           (cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS)
       - name: Подтверждение происхождения (provenance)
+        if: github.ref_type == 'tag'
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
           subject-path: |
             dist/*.zip
             dist/*.tar.gz
       - name: Публикация релиза
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
